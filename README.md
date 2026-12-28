@@ -1,76 +1,79 @@
-# 🛡️ Reklam Kalkanı
+# 🛡️ Reklam Kalkanı (Ad Shield)
 
-Android için **root gerektirmeyen**, sistem genelinde çalışan hafif bir reklam engelleyici.
-Telefonunuzdaki **tüm uygulamalarda** reklam ve izleyici sunucularını DNS seviyesinde engeller.
+**English** | [Türkçe](README.tr.md)
 
-## ✨ Özellikler
+A lightweight, **root-free**, system-wide ad blocker for Android.
+Blocks ad and tracker servers at the DNS level across **all apps** on your device.
 
-- 🔘 **Tek dokunuşla aç/kapat**
-- 📊 **Engellenen istek sayacı**
-- 🌐 **Engel listesini internetten güncelleme** ([StevenBlack/hosts](https://github.com/StevenBlack/hosts), ~80.000+ alan adı)
-- ✍️ **Özel engel listesi** – istediğiniz alan adını engelleyin
-- ✅ **Beyaz liste** – bozulan bir uygulama/site için istisna ekleyin
-- 🪶 Bağımlılıksız, çok küçük APK (~30 KB), Android 5.0+ desteği
+## ✨ Features
 
-## ⚙️ Nasıl çalışır?
+- 🔘 **One-tap on/off toggle**
+- 📊 **Blocked request counter**
+- 🌐 **Online blocklist updates** ([StevenBlack/hosts](https://github.com/StevenBlack/hosts), ~80,000+ domains)
+- ✍️ **Custom blocklist** – block any domain you want
+- ✅ **Whitelist** – add exceptions if an app or site breaks
+- 🪶 Zero external dependencies, tiny APK (~25 KB), Android 5.0+ support
 
-Uygulama Android'in `VpnService` API'si ile **yerel** bir VPN arayüzü oluşturur, ancak bu klasik bir VPN değildir:
+## ⚙️ How it works
+
+The app uses Android's `VpnService` API to create a **local** VPN interface, but it is not a traditional remote VPN:
 
 ```
-Uygulama ──DNS sorgusu──▶ Reklam Kalkanı (telefon içinde)
-                              │
-              ┌───────────────┴───────────────┐
-        Reklam alan adı?                 Normal alan adı
-              │                               │
-        NXDOMAIN döner                1.1.1.1 / 8.8.8.8'e iletilir
-        (bağlantı kurulmaz)
+App ──DNS query──▶ Reklam Kalkanı (on-device)
+                         │
+         ┌───────────────┴───────────────┐
+    Ad domain?                      Normal domain
+         │                               │
+   Returns NXDOMAIN              Forwarded to 1.1.1.1 / 8.8.8.8
+   (connection blocked)
 ```
 
-- Tünele **yalnızca DNS trafiği** girer; video, web ve diğer tüm trafik doğrudan normal internet bağlantınızdan gider.
-- Verileriniz **hiçbir harici sunucuya yönlendirilmez**, IP adresiniz ve konumunuz değişmez.
-- Hız kaybı yoktur.
+- **Only DNS traffic** enters the tunnel; video, web, and all other traffic goes directly over your normal internet connection.
+- Your data is **never routed through any external server** — your IP address and location do not change.
+- No noticeable speed loss.
 
-## 📲 Kurulum
+## 📲 Installation
 
-1. [`dist/ReklamKalkani.apk`](https://github.com/ramzn0/reklam-kalkani/raw/main/dist/ReklamKalkani.apk) dosyasını indirin.
-2. Android'de "bilinmeyen kaynaklardan yükleme" iznini verin ve kurun.
-3. Uygulamayı açın → **Listeyi internetten güncelle** → **KORUMAYI AÇ**.
-4. İlk açılışta Android'in VPN izin isteğini onaylayın.
+1. Download [`dist/ReklamKalkani.apk`](https://github.com/ramzn0/reklam-kalkani/raw/main/dist/ReklamKalkani.apk).
+2. Allow installing from unknown sources on Android and install the APK.
+3. Open the app → **Listeyi internetten güncelle** (Update list) → **KORUMAYI AÇ** (Enable protection).
+4. Approve the Android VPN permission prompt on first launch.
 
-> **Not:** Ayarlar → Ağ → **Özel DNS** açıksa "Kapalı" veya "Otomatik" yapın; aksi halde filtre atlanabilir.
+> **Note:** If **Private DNS** is enabled in Android Settings → Network, set it to "Off" or "Automatic"; otherwise it may bypass this filter.
 
-## ⚠️ Bilinen sınırlamalar
+## ⚠️ Known limitations
 
-- Reklamı içerikle **aynı alan adından** sunan uygulamalarda (ör. YouTube) DNS tabanlı engelleme çalışmaz.
-- Kendi DNS-over-HTTPS çözümleyicisini kullanan uygulamalar filtreyi atlayabilir.
-- Android aynı anda yalnızca **tek bir VPN** çalıştırabilir; başka bir VPN uygulamasıyla birlikte kullanılamaz.
+- DNS-based blocking cannot stop ads served from the **same domain** as the content itself (e.g. YouTube).
+- Apps using their own built-in DNS-over-HTTPS resolver may bypass the filter.
+- Android only allows **one active VPN** at a time, so it cannot run alongside another VPN app.
 
-## 🔨 Kaynaktan derleme
+## 🔨 Build from source
 
-Gradle gerekmez; yalnızca Android SDK (build-tools 35, platform android-34) ve JDK yeterlidir.
+No Gradle required — only the Android SDK (build-tools 35, platform android-34) and a JDK.
 
 ```bash
 export ANDROID_HOME=/path/to/android-sdk
 ./build.sh
-# Çıktı: ReklamKalkani.apk
+# Output: ReklamKalkani.apk
 ```
 
-İlk derlemede imzalama için `release.keystore` otomatik oluşturulur (git'e eklenmez).
+On the first build, `release.keystore` is generated automatically for signing (ignored by git).
 
-## 📁 Proje yapısı
+## 📁 Project structure
 
 ```
 ├── AndroidManifest.xml
-├── assets/default_blocklist.txt     # Yerleşik temel engel listesi
-├── res/                             # Arayüz ve ikon
+├── assets/default_blocklist.txt     # Built-in default blocklist
+├── dist/ReklamKalkani.apk           # Pre-built signed APK (v1.0)
+├── res/                             # UI layout and icon
 ├── src/com/reklamkalkani/app/
-│   ├── MainActivity.java            # Ana ekran
-│   ├── AdBlockVpnService.java       # Yerel VPN + DNS filtreleme
-│   ├── Blocklist.java               # Engel / beyaz liste yönetimi
-│   └── Dns.java                     # DNS paket yardımcıları
-└── build.sh                         # Gradle'sız derleme betiği
+│   ├── MainActivity.java            # Main screen
+│   ├── AdBlockVpnService.java       # Local VPN + DNS filtering
+│   ├── Blocklist.java               # Blocklist / whitelist management
+│   └── Dns.java                     # DNS packet helpers
+└── build.sh                         # Gradle-free build script
 ```
 
-## 📄 Lisans
+## 📄 License
 
 [MIT](LICENSE)
