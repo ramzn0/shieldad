@@ -32,7 +32,7 @@ Uygulama ──DNS sorgusu──▶ Reklam Kalkanı (telefon içinde)
 
 ## 📲 Kurulum
 
-1. [Releases](../../releases) sayfasından `ReklamKalkani.apk` dosyasını indirin.
+1. [`dist/ReklamKalkani.apk`](https://github.com/ramzn0/reklam-kalkani/raw/main/dist/ReklamKalkani.apk) dosyasını indirin.
 2. Android'de "bilinmeyen kaynaklardan yükleme" iznini verin ve kurun.
 3. Uygulamayı açın → **Listeyi internetten güncelle** → **KORUMAYI AÇ**.
 4. İlk açılışta Android'in VPN izin isteğini onaylayın.
