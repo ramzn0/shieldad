@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Gradle'sız, saf Android SDK araçlarıyla APK derler.
+# Builds ShieldAd APK using only Android SDK tools (no Gradle required).
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -17,7 +17,7 @@ rm -rf build && mkdir -p build/gen build/classes build/res
 
 javac -nowarn -encoding UTF-8 -source 8 -target 8 -bootclasspath "$JAR" \
   -d build/classes $(find src build/gen -name '*.java') 2>&1 | grep -v "warning" || true
-test -f build/classes/com/reklamkalkani/app/MainActivity.class
+test -f build/classes/com/shieldad/app/MainActivity.class
 
 "$BT/d8" --min-api 21 --lib "$JAR" --output build $(find build/classes -name '*.class')
 (cd build && zip -q unsigned.apk classes.dex)
@@ -25,10 +25,15 @@ test -f build/classes/com/reklamkalkani/app/MainActivity.class
 "$BT/zipalign" -f 4 build/unsigned.apk build/aligned.apk
 
 if [ ! -f release.keystore ]; then
-  keytool -genkeypair -keystore release.keystore -storepass reklamkalkani -keypass reklamkalkani \
-    -alias kalkan -keyalg RSA -keysize 2048 -validity 10000 \
-    -dname "CN=Reklam Kalkani" >/dev/null 2>&1
+  keytool -genkeypair -keystore release.keystore -storepass shieldad -keypass shieldad \
+    -alias shieldad -keyalg RSA -keysize 2048 -validity 10000 \
+    -dname "CN=ShieldAd" >/dev/null 2>&1
+  KEY_ALIAS=shieldad
+  KEY_PASS=shieldad
+else
+  KEY_ALIAS=kalkan
+  KEY_PASS=reklamkalkani
 fi
-"$BT/apksigner" sign --ks release.keystore --ks-pass pass:reklamkalkani \
-  --ks-key-alias kalkan --out ReklamKalkani.apk build/aligned.apk
-"$BT/apksigner" verify ReklamKalkani.apk && echo "OK: $(pwd)/ReklamKalkani.apk"
+"$BT/apksigner" sign --ks release.keystore --ks-pass "pass:$KEY_PASS" \
+  --ks-key-alias "$KEY_ALIAS" --out ShieldAd.apk build/aligned.apk
+"$BT/apksigner" verify ShieldAd.apk && echo "OK: $(pwd)/ShieldAd.apk"

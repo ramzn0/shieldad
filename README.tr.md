@@ -1,4 +1,4 @@
-# 🛡️ Reklam Kalkanı
+# 🛡️ ShieldAd
 
 [English](README.md) | **Türkçe**
 
@@ -12,14 +12,14 @@ Telefonunuzdaki **tüm uygulamalarda** reklam ve izleyici sunucularını DNS sev
 - 🌐 **Engel listesini internetten güncelleme** ([StevenBlack/hosts](https://github.com/StevenBlack/hosts), ~80.000+ alan adı)
 - ✍️ **Özel engel listesi** – istediğiniz alan adını engelleyin
 - ✅ **Beyaz liste** – bozulan bir uygulama/site için istisna ekleyin
-- 🪶 Bağımlılıksız, çok küçük APK (~30 KB), Android 5.0+ desteği
+- 🪶 Bağımlılıksız, çok küçük APK (~25 KB), Android 5.0+ desteği
 
 ## ⚙️ Nasıl çalışır?
 
 Uygulama Android'in `VpnService` API'si ile **yerel** bir VPN arayüzü oluşturur, ancak bu klasik bir VPN değildir:
 
 ```
-Uygulama ──DNS sorgusu──▶ Reklam Kalkanı (telefon içinde)
+Uygulama ──DNS sorgusu──▶ ShieldAd (telefon içinde)
                               │
               ┌───────────────┴───────────────┐
         Reklam alan adı?                 Normal alan adı
@@ -34,7 +34,7 @@ Uygulama ──DNS sorgusu──▶ Reklam Kalkanı (telefon içinde)
 
 ## 📲 Kurulum
 
-1. [`dist/ReklamKalkani.apk`](https://github.com/ramzn0/reklam-kalkani/raw/main/dist/ReklamKalkani.apk) dosyasını indirin.
+1. [`dist/ShieldAd.apk`](https://github.com/ramzn0/shieldad/raw/main/dist/ShieldAd.apk) dosyasını indirin.
 2. Android'de "bilinmeyen kaynaklardan yükleme" iznini verin ve kurun.
 3. Uygulamayı açın → **Listeyi internetten güncelle** → **KORUMAYI AÇ**.
 4. İlk açılışta Android'in VPN izin isteğini onaylayın.
@@ -54,7 +54,7 @@ Gradle gerekmez; yalnızca Android SDK (build-tools 35, platform android-34) ve 
 ```bash
 export ANDROID_HOME=/path/to/android-sdk
 ./build.sh
-# Çıktı: ReklamKalkani.apk
+# Çıktı: ShieldAd.apk
 ```
 
 İlk derlemede imzalama için `release.keystore` otomatik oluşturulur (git'e eklenmez).
@@ -64,8 +64,9 @@ export ANDROID_HOME=/path/to/android-sdk
 ```
 ├── AndroidManifest.xml
 ├── assets/default_blocklist.txt     # Yerleşik temel engel listesi
+├── dist/ShieldAd.apk                # Derlenmiş ve imzalı APK (v1.0)
 ├── res/                             # Arayüz ve ikon
-├── src/com/reklamkalkani/app/
+├── src/com/shieldad/app/
 │   ├── MainActivity.java            # Ana ekran
 │   ├── AdBlockVpnService.java       # Yerel VPN + DNS filtreleme
 │   ├── Blocklist.java               # Engel / beyaz liste yönetimi

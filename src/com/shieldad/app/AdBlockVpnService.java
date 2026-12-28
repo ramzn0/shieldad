@@ -1,4 +1,4 @@
-package com.reklamkalkani.app;
+package com.shieldad.app;
 
 import android.content.Context;
 import android.content.Intent;
@@ -23,9 +23,9 @@ import java.util.concurrent.atomic.AtomicLong;
  * Diğer tüm internet trafiği VPN'e hiç girmez (hız kaybı olmaz).
  */
 public class AdBlockVpnService extends VpnService {
-    public static final String ACTION_START = "com.reklamkalkani.START";
-    public static final String ACTION_STOP = "com.reklamkalkani.STOP";
-    private static final String TAG = "ReklamKalkani";
+    public static final String ACTION_START = "com.shieldad.START";
+    public static final String ACTION_STOP = "com.shieldad.STOP";
+    private static final String TAG = "ShieldAd";
 
     private static final String VPN_ADDRESS = "10.111.222.1";
     private static final String FAKE_DNS = "10.111.222.2";
@@ -56,7 +56,7 @@ public class AdBlockVpnService extends VpnService {
         Blocklist.get(this);
         try {
             Builder b = new Builder()
-                    .setSession("Reklam Kalkanı")
+                    .setSession("ShieldAd")
                     .addAddress(VPN_ADDRESS, 32)
                     .addDnsServer(FAKE_DNS)
                     .addRoute(FAKE_DNS, 32)

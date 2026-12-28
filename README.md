@@ -1,4 +1,4 @@
-# 🛡️ Reklam Kalkanı (Ad Shield)
+# 🛡️ ShieldAd
 
 **English** | [Türkçe](README.tr.md)
 
@@ -19,13 +19,13 @@ Blocks ad and tracker servers at the DNS level across **all apps** on your devic
 The app uses Android's `VpnService` API to create a **local** VPN interface, but it is not a traditional remote VPN:
 
 ```
-App ──DNS query──▶ Reklam Kalkanı (on-device)
-                         │
-         ┌───────────────┴───────────────┐
-    Ad domain?                      Normal domain
-         │                               │
-   Returns NXDOMAIN              Forwarded to 1.1.1.1 / 8.8.8.8
-   (connection blocked)
+App ──DNS query──▶ ShieldAd (on-device)
+                        │
+        ┌───────────────┴───────────────┐
+   Ad domain?                      Normal domain
+        │                               │
+  Returns NXDOMAIN              Forwarded to 1.1.1.1 / 8.8.8.8
+  (connection blocked)
 ```
 
 - **Only DNS traffic** enters the tunnel; video, web, and all other traffic goes directly over your normal internet connection.
@@ -34,7 +34,7 @@ App ──DNS query──▶ Reklam Kalkanı (on-device)
 
 ## 📲 Installation
 
-1. Download [`dist/ReklamKalkani.apk`](https://github.com/ramzn0/reklam-kalkani/raw/main/dist/ReklamKalkani.apk).
+1. Download [`dist/ShieldAd.apk`](https://github.com/ramzn0/shieldad/raw/main/dist/ShieldAd.apk).
 2. Allow installing from unknown sources on Android and install the APK.
 3. Open the app → **Listeyi internetten güncelle** (Update list) → **KORUMAYI AÇ** (Enable protection).
 4. Approve the Android VPN permission prompt on first launch.
@@ -54,7 +54,7 @@ No Gradle required — only the Android SDK (build-tools 35, platform android-34
 ```bash
 export ANDROID_HOME=/path/to/android-sdk
 ./build.sh
-# Output: ReklamKalkani.apk
+# Output: ShieldAd.apk
 ```
 
 On the first build, `release.keystore` is generated automatically for signing (ignored by git).
@@ -64,9 +64,9 @@ On the first build, `release.keystore` is generated automatically for signing (i
 ```
 ├── AndroidManifest.xml
 ├── assets/default_blocklist.txt     # Built-in default blocklist
-├── dist/ReklamKalkani.apk           # Pre-built signed APK (v1.0)
+├── dist/ShieldAd.apk                # Pre-built signed APK (v1.0)
 ├── res/                             # UI layout and icon
-├── src/com/reklamkalkani/app/
+├── src/com/shieldad/app/
 │   ├── MainActivity.java            # Main screen
 │   ├── AdBlockVpnService.java       # Local VPN + DNS filtering
 │   ├── Blocklist.java               # Blocklist / whitelist management

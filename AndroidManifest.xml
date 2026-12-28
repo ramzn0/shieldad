@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.reklamkalkani.app">
+    package="com.shieldad.app">
 
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
-        android:label="Reklam Kalkanı"
+        android:label="ShieldAd"
         android:icon="@drawable/ic_shield"
         android:allowBackup="true"
         android:theme="@android:style/Theme.Material.Light.DarkActionBar">

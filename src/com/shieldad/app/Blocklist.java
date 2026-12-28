@@ -1,4 +1,4 @@
-package com.reklamkalkani.app;
+package com.shieldad.app;
 
 import android.content.Context;
 import android.content.SharedPreferences;
